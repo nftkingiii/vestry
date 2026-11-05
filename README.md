@@ -216,6 +216,23 @@ Hardhat has no pallet-vesting, so a mock sits at the precompile address; the rea
 | A grant paid in a native `pallet-assets` token (`evidence/asset-grant.json`) | |
 | Internal security review ([docs/SECURITY.md](docs/SECURITY.md)) and a reusable precompile library | External audit before any mainnet use |
 
+## Credits and third-party code
+
+All Vestry code in this repository was written during Portaldot Hacker House 2026 (first commit 2026-10-20). It builds on these open-source projects:
+
+| Used for | Project | License |
+|---|---|---|
+| Contract compile, tests, deploy scripts | [Hardhat](https://hardhat.org) 2 and `@nomicfoundation/hardhat-toolbox` | MIT |
+| Contract language | [Solidity](https://soliditylang.org) 0.8.28 | GPL-3.0 (compiler) |
+| Native read-back (vesting schedules, asset balances) | [@polkadot/api](https://github.com/polkadot-js/api) | Apache-2.0 |
+| Web app | [React](https://react.dev), [Vite](https://vite.dev), [ethers](https://docs.ethers.org) v6 | MIT |
+| Browser runs and demo capture | [Playwright](https://playwright.dev) | Apache-2.0 |
+| App fonts | Bricolage Grotesque, Geist and Geist Mono via Google Fonts | SIL OFL 1.1 |
+| Demo video narration | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech, run offline | Apache-2.0 |
+| Demo video encoding | [FFmpeg](https://ffmpeg.org) | LGPL/GPL |
+
+The `IVesting` interface in `contracts/Vestry.sol` follows the function signatures of Portaldot's upstream `IVesting.sol`; the precompile address was read from PortaldotV3 testnet instead (see [Findings](#findings-for-the-portaldot-team)). The chain itself is Portaldot V3 with `pallet-revive`, `pallet-vesting` and `pallet-assets`.
+
 ## License
 
 MIT
